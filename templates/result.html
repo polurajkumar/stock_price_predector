@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        body { text-align: center; font-family: 'Arial', sans-serif; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; color: white; transition: background 0.5s ease; background-size: cover; background-position: center; background-image: url('/static/default-bg.jpg'); }
+        .container { background: rgba(0, 0, 0, 0.8); padding: 40px; border-radius: 20px; box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4); max-width: 450px; width: 90%; }
+        h1 { font-size: 32px; margin-bottom: 20px; color: #ffeb3b; }
+        #result { font-size: 24px; font-weight: bold; margin: 20px 0; display: flex; justify-content: center; align-items: center; gap: 10px; }
+        .up { color: #00e676; }
+        .down { color: #ff1744; }
+        .btn { padding: 12px 30px; font-size: 18px; color: white; background: #ff6f61; border: none; border-radius: 8px; cursor: pointer; transition: background 0.3s ease, transform 0.2s ease; width: 100%; margin: 15px 0; text-decoration: none; display: inline-block; }
+        .btn:hover { background: #ff3b30; transform: translateY(-2px); }
+        .btn:active { transform: translateY(0); }
+        .error { color: #ff6f61; font-size: 20px; }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prediction = "{{ prediction|lower }}"; 
+            const body = document.body;
+            const result = document.getElementById("result");
+
+            if (prediction === "up") {
+                body.style.backgroundImage = "url('/static/success.jpg')";
+                result.classList.add("up");
+                result.innerHTML += '<span>⬆</span>'; 
+            } else if (prediction === "down") {
+                body.style.backgroundImage = "url('/static/downfall.jpg')";
+                result.classList.add("down");
+                result.innerHTML += '<span>⬇</span>'; 
+            } else {
+                body.style.background = "#333"; 
+                result.classList.add("error");
+                result.innerHTML = "Prediction unavailable";
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Prediction Result</h1>
+        {% if symbol %}
+            <p>Stock: <b>{{ symbol }}</b></p>
+            <p id="result">Prediction: <b>{{ prediction }}</b></p>
+        {% else %}
+            <p class="error">No stock symbol provided or prediction failed!</p>
+        {% endif %}
+        {% if symbol %}
+            <a href="{{ url_for('stock_info', symbol=symbol) }}">
+                <button class="btn">View Stock Information</button>
+            </a>
+        {% endif %}
+        <a href="/">
+            <button class="btn">Back to Home</button>
+        </a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Information</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+            background: url('/static/stock-info.jpg') no-repeat center center/cover;
+        }
+        .container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+        img {
+            max-width: 150px;
+            height: auto;
+            margin: 10px 0;
+        }
+        h1 {
+            font-size: 28px;
+        }
+        p {
+            font-size: 18px;
+        }
+        .price-change {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .up {
+            color: #00ff00;
+        }
+        .down {
+            color: #ff3b30;
+        }
+        .neutral {
+            color: #ffffff;
+        }
+        .btn {
+            padding: 12px 25px;
+            font-size: 18px;
+            color: white;
+            background: #ff6f61;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+        }
+        .btn:hover {
+            background: #ff3b30;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Stock Information</h1>
+        <img src="{{ logo_url }}" alt="{{ symbol }} Logo" onerror="this.onerror=null; this.src='/static/default-logo.png';">
+        <p><b>Company:</b> {{ info.get("shortName", "N/A") }}</p>
+        <p><b>Market Cap:</b> ₹{{ market_cap_inr }}</p>
+        <p><b>52-Week High:</b> ₹{{ fifty_two_week_high_inr }}</p>
+        <p><b>52-Week Low:</b> ₹{{ fifty_two_week_low_inr }}</p>
+        <p><b>Current Price:</b> ₹{{ current_price_inr }}</p>
+        <p><b>Previous Close:</b> ₹{{ prev_close_inr }}</p>
+        <p class="price-change 
+            {% if change_indicator.startswith('🔼') %}up{% elif change_indicator.startswith('🔽') %}down{% else %}neutral{% endif %}">
+            {{ change_indicator }}
+        </p>
+        <a href="/"><button class="btn">Back to Home</button></a>
+    </div>
+</body>
+</html>

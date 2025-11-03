@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Stock</title>
+    <style>
+        body { text-align: center; font-family: 'Arial', sans-serif; margin: 0; padding: 20px; min-height: 100vh; color: white; background: url('/static/predict.jpg') no-repeat center center/cover; transition: background 0.5s ease; }
+        .container { background: rgba(0, 0, 0, 0.8); padding: 40px; border-radius: 20px; box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4); max-width: 1200px; width: 90%; margin: auto; }
+        h1 { font-size: 32px; margin-bottom: 30px; color: #ffeb3b; }
+        .stock-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stock-card { background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 10px; cursor: pointer; transition: transform 0.2s ease, background 0.3s ease; text-align: center; }
+        .stock-card:hover { transform: scale(1.05); background: rgba(255, 255, 255, 0.2); }
+        .stock-card img { max-width: 80px; height: auto; margin-bottom: 10px; }
+        .stock-card p { margin: 5px 0; font-size: 16px; }
+        .btn { padding: 12px 30px; font-size: 18px; color: white; background: #ff6f61; border: none; border-radius: 8px; cursor: pointer; transition: background 0.3s ease, transform 0.2s ease; width: 100%; max-width: 300px; margin: 0 auto; display: block; }
+        .btn:hover { background: #ff3b30; transform: translateY(-2px); }
+        .btn:active { transform: translateY(0); }
+        .back-btn { background: #555; }
+        .back-btn:hover { background: #333; }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            document.querySelectorAll(".stock-card").forEach(card => {
+                card.addEventListener("click", function() {
+                    const symbol = this.querySelector("input[name='symbol']").value;
+                    console.log("Selected symbol:", symbol); // Debug log
+                    const form = document.createElement("form");
+                    form.method = "POST";
+                    form.action = "{{ url_for('predict') }}";
+                    const input = document.createElement("input");
+                    input.type = "hidden";
+                    input.name = "symbol";
+                    input.value = symbol;
+                    form.appendChild(input);
+                    document.body.appendChild(form);
+                    form.submit();
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Select a Stock</h1>
+        <div class="stock-grid">
+            {% for stock in stocks %}
+                <div class="stock-card">
+                    <img src="{{ stock.logo_url }}" alt="{{ stock.symbol }} Logo" 
+                         onerror="this.onerror=null; this.src='/static/default-logo.png';">
+                    <p><b>{{ stock.symbol }}</b></p>
+                    <p>{{ stock.name }}</p>
+                    <input type="hidden" name="symbol" value="{{ stock.symbol }}">
+                </div>
+            {% endfor %}
+        </div>
+        <a href="{{ url_for('home') }}">
+            <button class="btn back-btn">Back to Home</button>
+        </a>
+    </div>
+</body>
+</html>
